@@ -1,0 +1,195 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+*/
+(header "symbol" (version "1.2"))
+(symbol
+	(rect 64 64 320 304)
+	(text "routerN" (rect 5 0 40 11)(font "Arial" ))
+	(text "inst" (rect 8 224 24 235)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 12 11)(font "Arial" ))
+		(text "clk" (rect 21 27 33 38)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 11 11)(font "Arial" ))
+		(text "rst" (rect 21 43 32 54)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 256 144)
+		(input)
+		(text "east_in[6..0]" (rect 0 0 57 11)(font "Arial" ))
+		(text "east_in[6..0]" (rect 174 136 231 147)(font "Arial" ))
+		(line (pt 240 144)(pt 256 144)(line_width 3))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "west_in[6..0]" (rect 0 0 60 11)(font "Arial" ))
+		(text "west_in[6..0]" (rect 21 91 81 102)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 3))
+	)
+	(port
+		(pt 104 0)
+		(input)
+		(text "north_in[6..0]" (rect 0 0 62 11)(font "Arial" ))
+		(text "north_in[6..0]" (rect 96 25 107 87)(font "Arial" )(vertical))
+		(line (pt 104 0)(pt 104 17)(line_width 3))
+	)
+	(port
+		(pt 104 240)
+		(input)
+		(text "south_in[6..0]" (rect 0 0 63 11)(font "Arial" ))
+		(text "south_in[6..0]" (rect 96 151 107 214)(font "Arial" )(vertical))
+		(line (pt 104 240)(pt 104 223)(line_width 3))
+	)
+	(port
+		(pt 256 128)
+		(input)
+		(text "east_in_valid" (rect 0 0 62 11)(font "Arial" ))
+		(text "east_in_valid" (rect 176 120 238 131)(font "Arial" ))
+		(line (pt 240 128)(pt 256 128))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "west_in_valid" (rect 0 0 63 11)(font "Arial" ))
+		(text "west_in_valid" (rect 21 107 84 118)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112))
+	)
+	(port
+		(pt 120 0)
+		(input)
+		(text "north_in_valid" (rect 0 0 66 11)(font "Arial" ))
+		(text "north_in_valid" (rect 112 25 123 91)(font "Arial" )(vertical))
+		(line (pt 120 0)(pt 120 17))
+	)
+	(port
+		(pt 136 240)
+		(input)
+		(text "south_in_valid" (rect 0 0 68 11)(font "Arial" ))
+		(text "south_in_valid" (rect 128 146 139 214)(font "Arial" )(vertical))
+		(line (pt 136 240)(pt 136 223))
+	)
+	(port
+		(pt 0 176)
+		(input)
+		(text "processor_in_valid" (rect 0 0 88 11)(font "Arial" ))
+		(text "processor_in_valid" (rect 21 171 109 182)(font "Arial" ))
+		(line (pt 0 176)(pt 16 176))
+	)
+	(port
+		(pt 0 192)
+		(input)
+		(text "processor_in" (rect 0 0 61 11)(font "Arial" ))
+		(text "processor_in" (rect 21 187 82 198)(font "Arial" ))
+		(line (pt 0 192)(pt 16 192))
+	)
+	(port
+		(pt 256 96)
+		(output)
+		(text "east_out[6..0]" (rect 0 0 64 11)(font "Arial" ))
+		(text "east_out[6..0]" (rect 181 91 245 102)(font "Arial" ))
+		(line (pt 256 96)(pt 240 96)(line_width 3))
+	)
+	(port
+		(pt 0 144)
+		(output)
+		(text "west_out[6..0]" (rect 0 0 66 11)(font "Arial" ))
+		(text "west_out[6..0]" (rect 24 136 90 147)(font "Arial" ))
+		(line (pt 16 144)(pt 0 144)(line_width 3))
+	)
+	(port
+		(pt 152 0)
+		(output)
+		(text "north_out[6..0]" (rect 0 0 68 11)(font "Arial" ))
+		(text "north_out[6..0]" (rect 144 23 155 91)(font "Arial" )(vertical))
+		(line (pt 152 0)(pt 152 15)(line_width 3))
+	)
+	(port
+		(pt 152 240)
+		(output)
+		(text "south_out[6..0]" (rect 0 0 70 11)(font "Arial" ))
+		(text "south_out[6..0]" (rect 144 145 155 215)(font "Arial" )(vertical))
+		(line (pt 152 224)(pt 152 240)(line_width 3))
+	)
+	(port
+		(pt 256 176)
+		(output)
+		(text "processor_out" (rect 0 0 67 11)(font "Arial" ))
+		(text "processor_out" (rect 179 171 246 182)(font "Arial" ))
+		(line (pt 256 176)(pt 240 176))
+	)
+	(port
+		(pt 256 112)
+		(output)
+		(text "east_out_valid" (rect 0 0 68 11)(font "Arial" ))
+		(text "east_out_valid" (rect 178 107 246 118)(font "Arial" ))
+		(line (pt 256 112)(pt 240 112))
+	)
+	(port
+		(pt 0 128)
+		(output)
+		(text "west_out_valid" (rect 0 0 70 11)(font "Arial" ))
+		(text "west_out_valid" (rect 24 120 94 131)(font "Arial" ))
+		(line (pt 16 128)(pt 0 128))
+	)
+	(port
+		(pt 136 0)
+		(output)
+		(text "north_out_valid" (rect 0 0 73 11)(font "Arial" ))
+		(text "north_out_valid" (rect 128 23 139 96)(font "Arial" )(vertical))
+		(line (pt 136 0)(pt 136 16))
+	)
+	(port
+		(pt 120 240)
+		(output)
+		(text "south_out_valid" (rect 0 0 74 11)(font "Arial" ))
+		(text "south_out_valid" (rect 112 142 123 216)(font "Arial" )(vertical))
+		(line (pt 120 240)(pt 120 225))
+	)
+	(port
+		(pt 256 192)
+		(output)
+		(text "processor_out_valid" (rect 0 0 95 11)(font "Arial" ))
+		(text "processor_out_valid" (rect 155 187 250 198)(font "Arial" ))
+		(line (pt 256 192)(pt 240 192))
+	)
+	(parameter
+		"CURRENT_X"
+		"00"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"CURRENT_Y"
+		"00"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(drawing
+		(rectangle (rect 16 16 240 224))
+	)
+	(annotation_block (parameter)(rect 320 24 528 64))
+)

@@ -1,0 +1,10 @@
+module GameOfLife2(clk, reset, start, grid_state)
+	input clk;
+	input reset;
+	input start;
+	
+	output reg [399..0] grid_state;
+	
+	
+	
+endmodule

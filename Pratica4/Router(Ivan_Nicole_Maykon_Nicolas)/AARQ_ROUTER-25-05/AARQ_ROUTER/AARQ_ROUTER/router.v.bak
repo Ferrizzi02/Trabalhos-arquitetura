@@ -1,0 +1,40 @@
+module Router(input [16:0] east_in, [16:0] west_in, [16:0] north_in, [16:0] south_in, output east_out, west_out, north_out, south_out);
+
+// Tamanho do buffer é a mínimo de bytes para o processamento?
+
+// Problema de semáforo
+// Ci, Co ?
+// Arbiter
+
+// Uma Network-on-Chip é composta por três elementos básicos: roteador, interface e links
+
+// Topologia de mesh
+// Interface de rede
+//  chave crossbar
+/* Para definição das conexões que devem ser realizadas, é
+necessário um Árbitro. A função principal deste mecanismo de arbitragem está na
+solução de conflitos na utilização da chave crossbar e, por conseqüência, na liberação
+de pacotes dos buffers de entrada. */ 
+
+
+/* Rota */ 
+
+// Cada nó da mesh tem uma posição (x, y) 
+// Ent sai de (xi,yi) para (xf,yf)
+// Essa informação precisa estar no header do pacote
+// IMPORTANTE: Nem todos os Nós vão processar... Alguns só encaminham os pacotes
+
+
+/* Processamento */ 
+
+// Cada Roteador ta ligado a uma unidade de processamento 
+
+// Buffer da unidade PE tem que ser do tamanho do mínimo de bytes necessários
+// Local port to PE... 
+// Router pode ser genérico, PE pode ter seletor max e min
+// Acho que o arbiter resolve isso pra gente ent...
+
+// Header size (4)
+
+
+

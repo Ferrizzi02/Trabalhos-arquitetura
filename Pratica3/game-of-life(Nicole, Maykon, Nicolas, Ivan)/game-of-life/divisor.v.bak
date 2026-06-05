@@ -1,0 +1,22 @@
+module divisor_clock (
+    input clk_50mhz,
+    output reg clk_dividido
+);
+
+    // Contador de 32 bits (suficiente para grandes divisões)
+    reg [31:0] contador;
+
+    // Queremos dividir 50.000.000 Hz para, por exemplo, 1 Hz
+    // Então, invertemos o sinal a cada 25.000.000 ciclos de clock
+    parameter DIVISAO = 10000000; 
+
+    always @(posedge clk_50mhz) begin
+        if (contador == DIVISAO - 1) begin
+            contador <= 0;
+            clk_dividido <= ~clk_dividido; // Inverte o estado do novo clock
+        end else begin
+            contador <= contador + 1;
+        end
+    end
+
+endmodule

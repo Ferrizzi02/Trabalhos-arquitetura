@@ -1,0 +1,55 @@
+module depacketizer_buffer (
+    // Domínio de Clock da Rede (NoC)
+    input wire clk_noc,
+    input wire rst,
+    input wire [31:0] processor_out,        // Vem do roteador
+    input wire processor_out_valid,         // Vem do roteador
+    
+    // Domínio de Clock do VGA
+    input wire clk_vga,                     // Clock específico do VGA
+    input wire [7:0] vga_read_address,      // Controlador VGA pede o endereço {VGA_Y, VGA_X}
+    output reg [7:0] vga_pixel_out          // O pixel que vai para a tela
+);
+
+    // ==========================================
+    // 1. INFERÊNCIA DE DUAL-PORT RAM (Frame Buffer)
+    // ==========================================
+    // Array de memória: 256 posições (16x16) de 8 bits (pixel_val)
+    reg [7:0] frame_buffer [0:255]; 
+    
+    // Sinais internos para escrita
+    wire [7:0] write_address;
+    wire [7:0] pixel_data;
+    wire write_enable;
+
+    // ==========================================
+    // 2. DESEMPACOTADOR (Extrai os dados da NoC)
+    // ==========================================
+    // O pacote só é válido para escrita se o valid estiver em 1
+    assign write_enable = processor_out_valid;
+    
+    // Extrai o valor do pixel (bits 23 a 16)
+    assign pixel_data = processor_out[23:16];
+    
+    // Calcula o endereço de escrita juntando Y (31:28) e X (27:24)
+    assign write_address = {processor_out[31:28], processor_out[27:24]};
+
+    // ==========================================
+    // 3. PORTA A: ESCRITA (Controlada pela Rede)
+    // ==========================================
+    always @(posedge clk_noc) begin
+        if (write_enable) begin
+            frame_buffer[write_address] <= pixel_data; // Salva o pixel filtrado na memória
+        end
+    end
+
+    // ==========================================
+    // 4. PORTA B: LEITURA (Controlada pelo VGA)
+    // ==========================================
+    always @(posedge clk_vga) begin
+        // O controlador VGA varre a tela e "pede" o pixel desta posição.
+        // Essa leitura é independente e não interfere na gravação dos pacotes.
+        vga_pixel_out <= frame_buffer[vga_read_address];
+    end
+
+endmodule

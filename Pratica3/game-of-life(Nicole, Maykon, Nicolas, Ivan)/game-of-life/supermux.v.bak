@@ -1,0 +1,29 @@
+module supermux #(
+    // Se o seu estágio atrasa 22 clocks, coloque 78 aqui.
+    parameter TAMANHO_BUFFER = 78 
+)(
+    input clk,
+    input reset,
+    input grid_bit,    
+    input proc_bit,    
+    input finished,    
+    output s           // Bit que volta para a entrada do estágio
+);
+
+    // O registrador (Shift Register) que guarda os pixels processados
+    reg [TAMANHO_BUFFER-1:0] buffer_proc;
+
+    always @(posedge clk) begin
+        if (reset) begin
+            buffer_proc <= 0;
+        end else begin
+            // A cada clock, todos os bits andam para o lado.
+            
+            buffer_proc <= {buffer_proc[TAMANHO_BUFFER-2:0], proc_bit};
+        end
+    end
+
+
+    assign s = finished ? buffer_proc[TAMANHO_BUFFER-1] : grid_bit;
+
+endmodule

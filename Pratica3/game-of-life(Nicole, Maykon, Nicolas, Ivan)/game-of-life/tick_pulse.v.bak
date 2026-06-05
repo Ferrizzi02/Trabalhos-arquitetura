@@ -1,0 +1,11 @@
+// Registrador para guardar o estado anterior do new_clk
+reg new_clk_anterior;
+wire tick_pulse;
+
+always @(posedge pclk) begin
+    // Atualiza o histórico a cada clock rápido
+    new_clk_anterior <= new_clk;
+end
+
+// O pulso só vai ser 1 no exato momento em que o new_clk subiu
+assign tick_pulse = (new_clk == 1'b1 && new_clk_anterior == 1'b0);

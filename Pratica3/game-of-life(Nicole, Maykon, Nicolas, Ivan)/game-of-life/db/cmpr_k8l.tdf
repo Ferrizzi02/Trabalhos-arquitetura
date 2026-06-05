@@ -1,0 +1,107 @@
+--lpm_compare CBX_DECLARE_ALL_CONNECTED_PORTS="OFF" DEVICE_FAMILY="Cyclone V" LPM_PIPELINE=23 LPM_REPRESENTATION="UNSIGNED" LPM_WIDTH=10 ONE_INPUT_IS_CONSTANT="YES" ageb clock dataa datab CARRY_CHAIN="MANUAL" CARRY_CHAIN_LENGTH=48
+--VERSION_BEGIN 23.1 cbx_cycloneii 2023:11:29:19:36:39:SC cbx_lpm_add_sub 2023:11:29:19:36:39:SC cbx_lpm_compare 2023:11:29:19:36:39:SC cbx_mgl 2023:11:29:19:36:47:SC cbx_nadder 2023:11:29:19:36:39:SC cbx_stratix 2023:11:29:19:36:39:SC cbx_stratixii 2023:11:29:19:36:39:SC  VERSION_END
+
+
+-- Copyright (C) 2023  Intel Corporation. All rights reserved.
+--  Your use of Intel Corporation's design tools, logic functions 
+--  and other software and tools, and any partner logic 
+--  functions, and any output files from any of the foregoing 
+--  (including device programming or simulation files), and any 
+--  associated documentation or information are expressly subject 
+--  to the terms and conditions of the Intel Program License 
+--  Subscription Agreement, the Intel Quartus Prime License Agreement,
+--  the Intel FPGA IP License Agreement, or other applicable license
+--  agreement, including, without limitation, that your use is for
+--  the sole purpose of programming logic devices manufactured by
+--  Intel and sold by Intel or its authorized distributors.  Please
+--  refer to the applicable agreement for further details, at
+--  https://fpgasoftware.intel.com/eula.
+
+
+
+--synthesis_resources = reg 56 
+SUBDESIGN cmpr_k8l
+( 
+	ageb	:	output;
+	clock	:	input;
+	dataa[9..0]	:	input;
+	datab[9..0]	:	input;
+) 
+VARIABLE 
+	aeb_dffe0a[4..0] : dffe;
+	aeb_dffe1a[1..0] : dffe;
+	aeb_output_dffe[20..0] : dffe;
+	agb_dffe0a[4..0] : dffe;
+	agb_dffe1a[1..0] : dffe;
+	agb_output_dffe[20..0] : dffe;
+	aeb_dffe_d_wire0w[4..0]	: WIRE;
+	aeb_dffe_d_wire1w[1..0]	: WIRE;
+	aeb_dffe_q_wire0w[4..0]	: WIRE;
+	aeb_dffe_q_wire1w[1..0]	: WIRE;
+	aeb_output_dffe_d_wire[20..0]	: WIRE;
+	aeb_output_dffe_q_wire[20..0]	: WIRE;
+	aeb_temp_wire[7..0]	: WIRE;
+	agb_dffe_d_wire0w[4..0]	: WIRE;
+	agb_dffe_d_wire1w[1..0]	: WIRE;
+	agb_dffe_q_wire0w[4..0]	: WIRE;
+	agb_dffe_q_wire1w[1..0]	: WIRE;
+	agb_output_dffe_d_wire[20..0]	: WIRE;
+	agb_output_dffe_q_wire[20..0]	: WIRE;
+	agb_temp_wire[7..0]	: WIRE;
+	agb_wire[0..0]	: WIRE;
+	aneb_temp_wire[7..0]	: WIRE;
+	dataa_temp_wire[9..0]	: WIRE;
+	dataa_wire[9..0]	: WIRE;
+	datab_temp_wire[9..0]	: WIRE;
+	datab_wire[9..0]	: WIRE;
+	eq_wire[0..0]	: WIRE;
+	sign_agb_wire	: WIRE;
+	sign_agb_wire_temp	: WIRE;
+	sign_check_wire	: WIRE;
+	sign_check_wire_temp	: WIRE;
+	sign_neg_wire	: WIRE;
+	sign_neg_wire_temp	: WIRE;
+
+BEGIN 
+	aeb_dffe0a[].clk = clock;
+	aeb_dffe0a[].d = aeb_dffe_d_wire0w[];
+	aeb_dffe1a[].clk = clock;
+	aeb_dffe1a[].d = aeb_dffe_d_wire1w[];
+	aeb_output_dffe[].clk = clock;
+	aeb_output_dffe[].d = aeb_output_dffe_d_wire[];
+	agb_dffe0a[].clk = clock;
+	agb_dffe0a[].d = agb_dffe_d_wire0w[];
+	agb_dffe1a[].clk = clock;
+	agb_dffe1a[].d = agb_dffe_d_wire1w[];
+	agb_output_dffe[].clk = clock;
+	agb_output_dffe[].d = agb_output_dffe_d_wire[];
+	aeb_dffe_d_wire0w[] = ( ((dataa_wire[8..8] $ datab_wire[8..8]) # (dataa_wire[9..9] $ datab_wire[9..9])), ((dataa_wire[6..6] $ datab_wire[6..6]) # (dataa_wire[7..7] $ datab_wire[7..7])), ((dataa_wire[4..4] $ datab_wire[4..4]) # (dataa_wire[5..5] $ datab_wire[5..5])), ((dataa_wire[2..2] $ datab_wire[2..2]) # (dataa_wire[3..3] $ datab_wire[3..3])), ((dataa_wire[0..0] $ datab_wire[0..0]) # (dataa_wire[1..1] $ datab_wire[1..1])));
+	aeb_dffe_d_wire1w[] = ( aneb_temp_wire[4..4], (((aneb_temp_wire[0..0] # aneb_temp_wire[1..1]) # aneb_temp_wire[2..2]) # aneb_temp_wire[3..3]));
+	aeb_dffe_q_wire0w[] = aeb_dffe0a[].q;
+	aeb_dffe_q_wire1w[] = aeb_dffe1a[].q;
+	aeb_output_dffe_d_wire[] = ( aeb_output_dffe_q_wire[19..0], aeb_temp_wire[7..7]);
+	aeb_output_dffe_q_wire[] = aeb_output_dffe[].q;
+	aeb_temp_wire[] = ( (! aneb_temp_wire[7..7]), (! aneb_temp_wire[6..6]), (! aneb_temp_wire[5..5]), (! aneb_temp_wire[4..4]), (! aneb_temp_wire[3..3]), (! aneb_temp_wire[2..2]), (! aneb_temp_wire[1..1]), (! aneb_temp_wire[0..0]));
+	agb_dffe_d_wire0w[] = ( ((dataa_wire[9..9] & (! datab_wire[9..9])) # ((dataa_wire[8..8] & (! datab_wire[8..8])) & (! (dataa_wire[9..9] $ datab_wire[9..9])))), ((dataa_wire[7..7] & (! datab_wire[7..7])) # ((dataa_wire[6..6] & (! datab_wire[6..6])) & (! (dataa_wire[7..7] $ datab_wire[7..7])))), ((dataa_wire[5..5] & (! datab_wire[5..5])) # ((dataa_wire[4..4] & (! datab_wire[4..4])) & (! (dataa_wire[5..5] $ datab_wire[5..5])))), ((dataa_wire[3..3] & (! datab_wire[3..3])) # ((dataa_wire[2..2] & (! datab_wire[2..2])) & (! (dataa_wire[3..3] $ datab_wire[3..3])))), ((dataa_wire[1..1] & (! datab_wire[1..1])) # ((dataa_wire[0..0] & (! datab_wire[0..0])) & (! (dataa_wire[1..1] $ datab_wire[1..1])))));
+	agb_dffe_d_wire1w[] = ( agb_temp_wire[4..4], (((agb_temp_wire[0..0] # (aeb_temp_wire[0..0] & agb_temp_wire[1..1])) # ((aeb_temp_wire[0..0] & aeb_temp_wire[1..1]) & agb_temp_wire[2..2])) # (((aeb_temp_wire[0..0] & aeb_temp_wire[1..1]) & aeb_temp_wire[2..2]) & agb_temp_wire[3..3])));
+	agb_dffe_q_wire0w[] = agb_dffe0a[].q;
+	agb_dffe_q_wire1w[] = agb_dffe1a[].q;
+	agb_output_dffe_d_wire[] = ( agb_output_dffe_q_wire[19..0], (((! sign_check_wire) & ((! aeb_temp_wire[7..7]) & (sign_neg_wire $ agb_temp_wire[7..7]))) # (sign_check_wire & sign_agb_wire)));
+	agb_output_dffe_q_wire[] = agb_output_dffe[].q;
+	agb_temp_wire[] = ( (agb_temp_wire[5..5] # (aeb_temp_wire[5..5] & agb_temp_wire[6..6])), agb_dffe_q_wire1w[1..0], agb_dffe_q_wire0w[4..0]);
+	agb_wire[0..0] = agb_output_dffe_q_wire[20..20];
+	ageb = (agb_wire[] # eq_wire[]);
+	aneb_temp_wire[] = ( (aneb_temp_wire[5..5] # aneb_temp_wire[6..6]), aeb_dffe_q_wire1w[1..0], aeb_dffe_q_wire0w[4..0]);
+	dataa_temp_wire[] = ( dataa[1..0], dataa[3..2], dataa[5..4], dataa[7..6], dataa[9..8]);
+	dataa_wire[] = ( ((sign_neg_wire_temp & (! dataa_temp_wire[9..9])) # ((! sign_neg_wire_temp) & dataa_temp_wire[9..9])), ((sign_neg_wire_temp & (! dataa_temp_wire[8..8])) # ((! sign_neg_wire_temp) & dataa_temp_wire[8..8])), ((sign_neg_wire_temp & (! dataa_temp_wire[7..7])) # ((! sign_neg_wire_temp) & dataa_temp_wire[7..7])), ((sign_neg_wire_temp & (! dataa_temp_wire[6..6])) # ((! sign_neg_wire_temp) & dataa_temp_wire[6..6])), ((sign_neg_wire_temp & (! dataa_temp_wire[5..5])) # ((! sign_neg_wire_temp) & dataa_temp_wire[5..5])), ((sign_neg_wire_temp & (! dataa_temp_wire[4..4])) # ((! sign_neg_wire_temp) & dataa_temp_wire[4..4])), ((sign_neg_wire_temp & (! dataa_temp_wire[3..3])) # ((! sign_neg_wire_temp) & dataa_temp_wire[3..3])), ((sign_neg_wire_temp & (! dataa_temp_wire[2..2])) # ((! sign_neg_wire_temp) & dataa_temp_wire[2..2])), ((sign_neg_wire_temp & (! dataa_temp_wire[1..1])) # ((! sign_neg_wire_temp) & dataa_temp_wire[1..1])), ((sign_neg_wire_temp & (! dataa_temp_wire[0..0])) # ((! sign_neg_wire_temp) & dataa_temp_wire[0..0])));
+	datab_temp_wire[] = ( datab[1..0], datab[3..2], datab[5..4], datab[7..6], datab[9..8]);
+	datab_wire[] = ( ((sign_neg_wire_temp & (! datab_temp_wire[9..9])) # ((! sign_neg_wire_temp) & datab_temp_wire[9..9])), ((sign_neg_wire_temp & (! datab_temp_wire[8..8])) # ((! sign_neg_wire_temp) & datab_temp_wire[8..8])), ((sign_neg_wire_temp & (! datab_temp_wire[7..7])) # ((! sign_neg_wire_temp) & datab_temp_wire[7..7])), ((sign_neg_wire_temp & (! datab_temp_wire[6..6])) # ((! sign_neg_wire_temp) & datab_temp_wire[6..6])), ((sign_neg_wire_temp & (! datab_temp_wire[5..5])) # ((! sign_neg_wire_temp) & datab_temp_wire[5..5])), ((sign_neg_wire_temp & (! datab_temp_wire[4..4])) # ((! sign_neg_wire_temp) & datab_temp_wire[4..4])), ((sign_neg_wire_temp & (! datab_temp_wire[3..3])) # ((! sign_neg_wire_temp) & datab_temp_wire[3..3])), ((sign_neg_wire_temp & (! datab_temp_wire[2..2])) # ((! sign_neg_wire_temp) & datab_temp_wire[2..2])), ((sign_neg_wire_temp & (! datab_temp_wire[1..1])) # ((! sign_neg_wire_temp) & datab_temp_wire[1..1])), ((sign_neg_wire_temp & (! datab_temp_wire[0..0])) # ((! sign_neg_wire_temp) & datab_temp_wire[0..0])));
+	eq_wire[0..0] = aeb_output_dffe_q_wire[20..20];
+	sign_agb_wire = sign_agb_wire_temp;
+	sign_agb_wire_temp = B"0";
+	sign_check_wire = sign_check_wire_temp;
+	sign_check_wire_temp = B"0";
+	sign_neg_wire = sign_neg_wire_temp;
+	sign_neg_wire_temp = B"0";
+END;
+--VALID FILE

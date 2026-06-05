@@ -1,0 +1,28 @@
+
+
+C:/Users/823127/Documents/game-of-life/video_PLL.vhd
+
+Apr 13 10AM:05:01>: Error in CNX file format.
+
+Error messages are listed in file
+C:/Users/823127/Documents/game-of-life/video_PLL.cnxerr.
+
+Can't create the custom megafunction variation file(s)
+
+C:/Users/823127/Documents/game-of-life/video_PLL.vhd
+
+Apr 13 10AM:05:09>: Error in CNX file format.
+
+Error messages are listed in file
+C:/Users/823127/Documents/game-of-life/video_PLL.cnxerr.
+
+Can't create the custom megafunction variation file(s)
+
+C:/Users/823127/Documents/game-of-life/video_PLL.vhd
+
+Apr 13 10AM:05:17>: Error in CNX file format.
+
+Error messages are listed in file
+C:/Users/823127/Documents/game-of-life/video_PLL.cnxerr.
+
+Can't create the custom megafunction variation file(s)

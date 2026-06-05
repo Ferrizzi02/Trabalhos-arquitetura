@@ -1,0 +1,8 @@
+module path(
+	input x1, x0, y1, y0,
+	output destX[1:0], output destY[1:0]);
+	
+	assign destX = {x1, x0};
+	assign destY = {y1, y0};
+
+endmodule

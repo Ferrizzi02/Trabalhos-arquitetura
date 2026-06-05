@@ -1,0 +1,79 @@
+module supermux(
+    input clk,
+    input reset,
+    input grid_bit,    // Bit que vem da semente inicial
+    input proc,        // Bit novo processado pelo kernel
+    input finished,    // Sinal que avisa que a semente inicial acabou
+    output reg s       // Saída que vai pro estágio
+);
+
+    // Os dois buffers gigantes (Shift Registers de 100 bits)
+    reg [99:0] buffer_A;
+    reg [99:0] buffer_B;
+    
+    // Contador que vai do MSB (99) até o LSB (0)
+    reg [6:0] read_counter; 
+    
+    // Flag pra saber qual buffer acessar
+    // 0 = Lendo do A (e guardando no B)
+    // 1 = Lendo do B (e guardando no A)
+    reg lendo_B; 
+
+    // ==========================================
+    // 1. LÓGICA DE SAÍDA (O MUX Combinacional)
+    // ==========================================
+    always @(*) begin
+        if (!finished) begin
+            // Se ainda não acabou a inicialização, passa a semente
+            s = grid_bit;
+        end else begin
+            // Se acabou, acessa o buffer atual usando o contador reverso
+            if (lendo_B == 1'b0)
+                s = buffer_A[read_counter];
+            else
+                s = buffer_B[read_counter];
+        end
+    end
+
+    // ==========================================
+    // 2. LÓGICA DE CONTROLE (Shift e Contador)
+    // ==========================================
+    always @(posedge clk) begin
+        if (reset) begin
+            buffer_A <= 100'b0;
+            buffer_B <= 100'b0;
+            read_counter <= 7'd99; // Começa lá no MSB
+            lendo_B <= 1'b0;
+        end else begin
+            
+            if (!finished) begin
+                // --- FASE 1: Semente Inicial ---
+                // Vai guardando o que sai do kernel fazendo um shift pra esquerda.
+                // O proc entra no LSB, empurrando os outros pro MSB.
+                buffer_A <= {buffer_A[98:0], proc};
+                
+            end else begin
+                // --- FASE 2: Ping-Pong Rodando ---
+                
+                // Enquanto lemos de um, fazemos o shift do proc para dentro do OUTRO
+                if (lendo_B == 1'b0) begin
+                    buffer_B <= {buffer_B[98:0], proc}; // Lendo A, escreve no B
+                end else begin
+                    buffer_A <= {buffer_A[98:0], proc}; // Lendo B, escreve no A
+                end
+
+                // Lógica do Contador Decremental
+                if (read_counter == 0) begin
+                    // Chegou no 0? Reinicia o contador pro topo e troca os buffers!
+                    read_counter <= 7'd99; 
+                    lendo_B <= ~lendo_B;
+                end else begin
+                    // Se não, só continua descendo
+                    read_counter <= read_counter - 1;
+                end
+                
+            end
+        end
+    end
+
+endmodule

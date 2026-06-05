@@ -1,0 +1,53 @@
+module router #(
+    // Parâmetros para identificar a posição deste roteador na malha
+    parameter CURRENT_X = 4'd0,
+    parameter CURRENT_Y = 4'd0
+)
+(clk, rst, east_in, west_in, north_in, south_in, processor_in, east_out, west_out, north_out, south_out, processor_out);
+	input clk, rst, east_in, west_in, north_in, south_in, processor_in;
+	output east_out, west_out, north_out, south_out, processor_out;
+	
+	// === DEFINIÇÕES DO PACOTE (32 bits totais) ===
+	localparam PKG_SIZE = 32;
+	
+	reg [PKG_SIZE:0] east_in_buf; 
+	reg [PKG_SIZE:0] west_in_buf ;
+	reg [PKG_SIZE:0] north_in_buf ;
+	reg [PKG_SIZE:0] south_in_buf ;
+	// reg [PKG_SIZE:0] out_temp; precisa?
+	reg [3:0] dest;
+	
+	
+	// Estrutura lógica do payload (24 bits de dados + 6 bits de header + 2 bits de controle = 32 bits)
+	localparam HDR_STATE_LSB = 0;
+	localparam HDR_STATE_MSB = 1;           // 2 bits: 00=none, 01=min, 10=max, 11=reserved
+	localparam HDR_DEST_X_LSB = 2;
+	localparam HDR_DEST_X_MSB = 5;          // 4 bits: X destino (0-15)
+	localparam HDR_DEST_Y_LSB = 6;
+	localparam HDR_DEST_Y_MSB = 9;          // 4 bits: Y destino (0-15)
+	localparam HDR_RESERVED   = 10:15;      // 6 bits reservados/futuro
+
+	localparam DATA_PIXEL_LSB = 16;
+	localparam DATA_PIXEL_MSB = 23;         // 8 bits: valor do pixel
+	localparam DATA_POS_X_LSB = 24;
+	localparam DATA_POS_X_MSB = 27;         // 4 bits: X da tela
+	localparam DATA_POS_Y_LSB = 28;
+	localparam DATA_POS_Y_MSB = 31;         // 4 bits: Y da tela
+	
+	// Roteamento XY
+	always @(posedge clk) begin
+	if (rst)
+		east_out <= 0;
+		west_out <= 0;
+		north_out <= 0;
+		south_out <= 0;
+		processor_out <= 0;
+		
+	else begin
+	// preciso pegar o endereço do pacote para verificar para onde ele quer ir
+		if (
+	end
+
+	
+
+endmodule

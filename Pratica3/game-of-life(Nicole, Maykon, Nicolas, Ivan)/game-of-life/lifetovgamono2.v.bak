@@ -1,0 +1,8 @@
+module LifeToVGAMono2(clk, reset, life_grid, vga_x, vga_y)
+	input clk;
+	input reset;
+	input[399:0] life_grid;
+	
+	input vga_x[9:0];
+	input vga_y[9:0];
+endmodule
